@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería — Jypsy Soul</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="../index.html">
+        <img src="../assets/logo.svg" alt="Logo Jypsy Soul">
+        <span>Jypsy Soul</span>
+      </a>
+      <input id="nav-toggle" type="checkbox" />
+      <label class="hamburger" for="nav-toggle"></label>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="./sobremi.html">Sobre mí</a></li>
+          <li><a href="./clases.html">Clases</a></li>
+          <li><a class="active" href="./galeria.html">Galería</a></li>
+          <li><a class="btn btn--small" href="./contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CARRUSEL -->
+  <section class="galeria container">
+    <h1 class="h1">Momentos de calma 🌿</h1>
+    <p class="lead center">Una mirada a mi práctica y conexión interior</p>
+
+    <div class="carousel">
+      <div class="carousel-track">
+        <img src="../assets/Screenshot 2025-09-02 225230.png" alt="Yoga 1">
+        <img src="../assets/Screenshot 2025-09-02 225250.png" alt="Yoga 2">
+        <img src="../assets/Screenshot 2025-09-02 225304.png" alt="Yoga 3">
+        <img src="../assets/Screenshot 2025-09-02 225349.png" alt="Yoga 4">
+      </div>
+      <button class="carousel-btn prev">&#10094;</button>
+      <button class="carousel-btn next">&#10095;</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <small>© 2025 Jypsy Soul</small>
+    </div>
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const track = document.querySelector('.carousel-track');
+    const slides = Array.from(track.children);
+    const nextButton = document.querySelector('.carousel-btn.next');
+    const prevButton = document.querySelector('.carousel-btn.prev');
+    let index = 0;
+
+    function showSlide(i) {
+      if (i < 0) index = slides.length - 1;
+      else if (i >= slides.length) index = 0;
+      else index = i;
+      track.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    nextButton.addEventListener('click', () => showSlide(index + 1));
+    prevButton.addEventListener('click', () => showSlide(index - 1));
+
+    // Deslizar automáticamente
+    setInterval(() => showSlide(index + 1), 4000);
+  </script>
+</body>
+</html>
+

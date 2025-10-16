@@ -1,0 +1,76 @@
+.contacto-form.moderno {
+  background: linear-gradient(135deg, #f6f2ec, #ffffff);
+  padding: 3rem 3.5rem;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  max-width: 700px;         /* 🔸 ancho aumentado */
+  margin: 3rem auto;        /* centrado vertical y horizontal */
+  animation: fadeUp 0.7s ease both;
+}
+
+.input-group {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 1.2rem 0 0.8rem 0;  /* 🔸 campos más altos */
+  border: none;
+  border-bottom: 2px solid #8c6239;
+  background: transparent;
+  font-size: 1.15rem;          /* 🔸 texto más grande */
+  color: #2b2b2b;
+  resize: none;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-bottom-color: #c9d6be;
+}
+
+.input-group label {
+  position: absolute;
+  top: 1.2rem;
+  left: 0;
+  font-size: 1.1rem;          /* 🔸 label más grande */
+  color: #6b6b6b;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label,
+.input-group textarea:focus + label,
+.input-group textarea:valid + label {
+  top: -0.5rem;
+  font-size: 0.9rem;
+  color: #8c6239;
+}
+
+.btn.grande {
+  display: block;
+  width: 100%;
+  padding: 1.2rem;
+  font-size: 1.2rem;            /* 🔸 botón más grande */
+  border-radius: 18px;
+  background: #8c6239;
+  color: white;
+  transition: all 0.2s ease;
+}
+
+.btn.grande:hover {
+  background: #785533;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.1);
+}
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+  .contacto-form.moderno {
+    padding: 2rem;
+    max-width: 90%;
+  }
+}

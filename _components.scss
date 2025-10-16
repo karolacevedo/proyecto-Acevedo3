@@ -1,0 +1,53 @@
+.btn {
+  display: inline-block;
+  background: $accent;
+  color: #fff;
+  padding: .8rem 1.1rem;
+  border-radius: $radius;
+  box-shadow: $shadow;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,.10); background: darken($accent, 5%); }
+  &:active { transform: translateY(0); box-shadow: $shadow; }
+  &--ghost { background: transparent; color: $text; border: 1px solid rgba(0,0,0,.15); }
+  &--small { padding: .5rem .8rem; font-size: .95rem; }
+}
+
+.card {
+  background: $paper; border-radius: $radius; padding: 1.2rem;
+  box-shadow: $shadow; animation: floatIn .5s ease both;
+  display: grid; gap: .4rem;
+  h3, h2 { margin: 0 0 .2rem; }
+  p { color: $muted; margin: 0 0 .4rem; }
+}
+
+.badge {
+  display: inline-block; padding: .25rem .55rem; border-radius: 999px; font-size: .85rem;
+  background: $accent-3; color: #5f4b4b;
+}
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+  @include respond(md) { grid-template-columns: 1fr 1fr; }
+  @include respond(sm) { grid-template-columns: 1fr; }
+}
+
+.split { display: grid; grid-template-columns: 1.1fr .9fr; gap: 1.2rem;
+  @include respond(md) { grid-template-columns: 1fr; }
+}
+
+.masonry {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem;
+  @include respond(md) { grid-template-columns: repeat(2, 1fr); }
+  @include respond(sm) { grid-template-columns: 1fr; }
+  img { width: 100%; height: 220px; object-fit: cover; animation: fadeUp .6s ease both; }
+}
+
+.form {
+  display: grid; gap: .8rem; max-width: 600px;
+  label { display: grid; gap: .35rem; font-weight: 600; }
+  input, textarea {
+    font: inherit; padding: .8rem; border: 1px solid rgba(0,0,0,.15); border-radius: $radius; background: $paper;
+    transition: border-color .2s ease, box-shadow .2s ease;
+    &:focus { outline: none; border-color: $accent-2; box-shadow: 0 0 0 4px rgba($accent-2, .35); }
+  }
+}
+.contact-icons { margin-top: 1rem; display: grid; gap: .4rem; color: $muted; }

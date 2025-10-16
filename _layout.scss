@@ -1,0 +1,32 @@
+.site-header {
+  background: rgba($paper, .8);
+  backdrop-filter: saturate(1.2) blur(6px);
+  position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 rgba(0,0,0,.04);
+  .nav { display: flex; align-items: center; justify-content: space-between; padding: .8rem 0; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600;
+    img { width: 32px; height: 32px; }
+  }
+  // nav
+  #nav-toggle { display: none; }
+  .hamburger { width: 28px; height: 22px; position: relative; cursor: pointer; display: none;
+    &:before, &:after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: $text; }
+    &:before { top: 4px; }
+    &:after  { bottom: 4px; }
+  }
+  .site-nav ul { display: flex; gap: 1rem; align-items: center; list-style: none; margin: 0; padding: 0; }
+  .site-nav a { padding: .5rem .7rem; border-radius: 10px; transition: transform .2s ease, background .2s ease; }
+  .site-nav a:hover { background: $accent-3; transform: translateY(-1px); }
+  .site-nav a.active { background: $accent-2; color: #0f1a10; }
+
+  @include respond(md) {
+    .hamburger { display: block; }
+    .site-nav { position: absolute; inset: 60px 0 auto; background: $paper; box-shadow: $shadow; border-radius: 14px; margin: 0 .8rem; display: none; }
+    #nav-toggle:checked ~ .site-nav { display: block; }
+    .site-nav ul { flex-direction: column; padding: .6rem; }
+  }
+}
+
+.site-footer { margin-top: 4rem; padding: 2rem 0; border-top: 1px solid rgba(0,0,0,.06);
+  .footer__grid { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .social a { margin-left: .6rem; padding: .35rem .6rem; border: 1px solid rgba(0,0,0,.1); border-radius: 10px; }
+}
